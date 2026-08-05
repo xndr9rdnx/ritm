@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: "Расписание групп, посещаемость и учет учебных часов",
   verification: {
     yandex: 'fba6f23137b2bf5d',
+    google: 'Dz1FL8Fmu2fFrdqtiuTw4GmdelyPArdlJGK53RHLiIU',
   },
 };
 
