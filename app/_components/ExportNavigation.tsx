@@ -4,19 +4,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentType, CSSProperties } from "react";
 import {
-  ChevronLeft,
-  Eye,
-  Layers3,
-  MoreHorizontal,
-  Mountain,
-  Plus,
+  CreateSpace,
+  PlusIcon,
+  Horizons,
+  Team,
+  Progress,
+  Insights,
+  Templates,
+  Climbs,
+  Magazine,
+  AddGoal,
   Search,
   Settings,
-  Sparkles,
-  Target,
-  Users,
-  Zap,
-} from "lucide-react";
+  HideSidebar,
+  MoreIcon,
+  Arrow
+} from "../_components/icons";
 
 type MainNavItem = {
   label: string;
@@ -32,27 +35,27 @@ type SubNavItem = {
 };
 
 const mainNavItems: MainNavItem[] = [
-  { label: "Horizons", href: "/horizons", icon: Layers3 },
-  { label: "Team", href: "/team", icon: Users, indicator: true },
-  { label: "Progress", href: "/progress", icon: Zap },
-  { label: "Insights", href: "/stats", icon: Sparkles },
-  { label: "Templates", href: "/templates", icon: Target },
-  { label: "Climbs", href: "/climbs", icon: Mountain, indicator: true },
-  { label: "Magazine", href: "/magazine", icon: Eye },
+  { label: "Перспективы", href: "/horizons", icon: Horizons },
+  // { label: "Команда", href: "/team", icon: Team, indicator: true },
+  { label: "Прогресс", href: "/progress", icon: Progress },
+  { label: "Инсайты", href: "/stats", icon: Insights },
+  // { label: "Шаблоны", href: "/templates", icon: Templates },
+  // { label: "Подъёмы", href: "/climbs", icon: Climbs, indicator: true },
+  // { label: "Журнал", href: "/magazine", icon: Magazine },
 ];
 
 const horizonLinks: SubNavItem[] = [
-  { label: "Inbox", href: "/inbox", exact: true },
-  { label: "Horizons", href: "/horizons", exact: true },
-  { label: "Hours", href: "/horizons/hours", exact: true },
-  { label: "Days", href: "/horizons/days", exact: true },
-  { label: "Weeks", href: "/horizons/weeks", exact: true },
-  { label: "Months", href: "/horizons/months", exact: true },
-  { label: "Years", href: "/horizons/years", exact: true },
+  { label: "Входящие", href: "/inbox", exact: true },
+  { label: "Перспективы", href: "/horizons", exact: true },
+  { label: "Часы", href: "/horizons/hours", exact: true },
+  { label: "Дни", href: "/horizons/days", exact: true },
+  { label: "Недели", href: "/horizons/weeks", exact: true },
+  { label: "Месяцы", href: "/horizons/months", exact: true },
+  { label: "Годы", href: "/horizons/years", exact: true },
 ];
 
 const boardLinks: SubNavItem[] = [
-  { label: "Kanban", href: "/boards/kanban", exact: true },
+  { label: "Канбан", href: "/boards/kanban", exact: true },
 ];
 
 function isActive(pathname: string, item: SubNavItem | MainNavItem) {
@@ -65,7 +68,7 @@ function SpaceNav() {
     <div className="SpacesNav" style={{ height: 86 }}>
       <div className="SpacesNav-space _isActive" style={{ position: "absolute", height: 48, transform: "none" }}>
         <div className="WithTooltip">
-          <Settings className="Icon SpacesNav-space-settings" size={25} />
+          <Settings className="Icon SpacesNav-space-settings" />
           <div className="SpacesNav-space-avatar_wrap">
             <div
               className="Avatar SpacesNav-space-avatar"
@@ -86,7 +89,7 @@ function SpaceNav() {
       <div style={{ position: "absolute", height: 48, transform: "translate3d(0px, 48px, 0px)" }}>
         <div className="WithTooltip SpacesNav-add_button">
           <button className="IconButton _variant_default" role="button" aria-label="Add space">
-            <Plus className="Icon" size={40} />
+            <CreateSpace className="Icon" size={40} />
           </button>
         </div>
       </div>
@@ -129,7 +132,7 @@ function HeaderBottom() {
     <div className="Header-bottom">
       <div className="WithTooltip Header-addNewGoal">
         <button className="IconButton _variant_default" role="button" type="button" aria-label="Add item">
-          <Plus className="Icon" size={24} />
+          <AddGoal className="Icon" size={24} />
         </button>
       </div>
       <div className="WithTooltip Header-search">
@@ -166,7 +169,7 @@ function PrimaryNavigation({ pathname }: { pathname: string }) {
 
         <div className="WithTooltip NavigationContainer-hide_button">
           <button className="IconButton _variant_default" role="button" type="button" aria-label="Collapse navigation">
-            <ChevronLeft className="Icon" size={24} style={{ transform: "rotate(0deg)" }} />
+            <HideSidebar className="Icon" size={24} style={{ transform: "rotate(0deg)" }} />
           </button>
         </div>
       </div>
@@ -188,7 +191,7 @@ function SubMenuLink({ item, pathname }: { item: SubNavItem; pathname: string })
           aria-expanded="false"
           aria-haspopup="menu"
         >
-          <MoreHorizontal className="Icon RoundMoreIcon SubMenu-link-more_button-icon" size={24} />
+          <MoreIcon className="Icon RoundMoreIcon SubMenu-link-more_button-icon" size={24} />
         </div>
       ) : null}
     </Link>
@@ -223,7 +226,7 @@ function BoardsList({ pathname }: { pathname: string }) {
                 aria-expanded="false"
                 aria-haspopup="menu"
               >
-                <MoreHorizontal className="Icon RoundMoreIcon BoardsList-item-more_button-icon" size={24} />
+                <Arrow className="Icon RoundMoreIcon BoardsList-item-more_button-icon" size={24} />
               </div>
             </div>
           </Link>
@@ -232,7 +235,7 @@ function BoardsList({ pathname }: { pathname: string }) {
 
       <button className="TextButton BoardAddButton" type="button">
         <div className="Spinner" />
-        <span className="TextButton-content">Add...</span>
+        <span className="TextButton-content">Добавить...</span>
       </button>
     </div>
   );
@@ -242,14 +245,14 @@ function BoardsSection({ pathname }: { pathname: string }) {
   return (
     <div className="CollapsedBlock _open">
       <h3 className="CollapsedBlock-title">
-        Boards
-        <ChevronLeft className="Icon CollapsedBlock-arrow" size={24} />
+        Доски
+        <Arrow className="Icon CollapsedBlock-arrow" size={24} />
       </h3>
       <div className="CollapsedBlock-list">
         <div className="SubMenu-menu_sub-list">
           <div>
             <button className="IconButton AddBoardTitleButton _variant_default" role="button" type="button" aria-label="Add board">
-              <Plus className="Icon" size={16} />
+              <PlusIcon className="Icon" size={16} />
             </button>
             <BoardsList pathname={pathname} />
             <div data-dnd-overlay="true" style={{ opacity: 1, pointerEvents: "none" }} />
@@ -275,11 +278,11 @@ function SubMenu({ pathname }: { pathname: string }) {
         <div className="SubMenu-bottom_separator" />
         <div className="SubMenu-additional_boards">
           <Link className="SubMenu-link" href="/colored">
-            <div className="SubMenu-link-label">Colors</div>
+            <div className="SubMenu-link-label">Цвета</div>
           </Link>
-          <Link className="SubMenu-link" href="/my-climbs">
+          {/* <Link className="SubMenu-link" href="/my-climbs">
             <div className="SubMenu-link-label">Climbs</div>
-          </Link>
+          </Link> */}
         </div>
       </aside>
       <div className="Resizer-control">

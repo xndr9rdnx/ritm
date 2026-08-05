@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ExportNavigation } from "./ExportNavigation";
 import { CalendarIcon, FilterIcon, ProfileIcon } from "./icons";
+import { WithTooltip } from "./WithTooltip";
 
 type FloatingButtonsProps = {
   backgroundButton?: boolean;
@@ -27,12 +28,12 @@ export function FloatingButtons({ backgroundButton = false, calendarButton = fal
   return (
     <div className="App-FloatingButtons">
       {backgroundButton ? <div className="BackgroundSelectButton" /> : null}
-      <div className="WithTooltip">
+      <WithTooltip>
         <button className="IconButton _variant_default" role="button" type="button">
           <ProfileIcon />
         </button>
-      </div>
-      <div className="WithTooltip">
+      </WithTooltip>
+      <WithTooltip>
         <button
           className="Button _variant_black _size_small _shape_circle Menu-target"
           data-is-menu-reference="true"
@@ -48,9 +49,9 @@ export function FloatingButtons({ backgroundButton = false, calendarButton = fal
             <FilterIcon />
           </span>
         </button>
-      </div>
+      </WithTooltip>
       {calendarButton ? (
-        <div className="WithTooltip">
+        <WithTooltip>
           <button
             className="Button _variant_black _size_small _shape_circle Menu-target"
             data-is-menu-reference="true"
@@ -66,9 +67,9 @@ export function FloatingButtons({ backgroundButton = false, calendarButton = fal
               <CalendarIcon style={{ marginTop: -2 }} />
             </span>
           </button>
-        </div>
+        </WithTooltip>
       ) : null}
-      <div className="WithTooltip">
+      <WithTooltip>
         <button
           className="Button _variant_black _size_small _shape_circle Menu-target"
           data-is-menu-reference="true"
@@ -82,7 +83,7 @@ export function FloatingButtons({ backgroundButton = false, calendarButton = fal
           </div>
           <span className="Button-content">?</span>
         </button>
-      </div>
+      </WithTooltip>
     </div>
   );
 }

@@ -100,7 +100,7 @@ export function AddGoalRow({ hover = false }: { hover?: boolean }) {
         <div className="GoalRow-content">
           <Checkbox disabled />
           <div className="GoalRow-text_container">
-            <span className="GoalRow-text">Add...</span>
+            <span className="GoalRow-text">Добавить...</span>
           </div>
           <div
             className="WithTooltip Menu-target"

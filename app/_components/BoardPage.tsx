@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import { AppShell, FloatingButtons, Portals } from "./AppShell";
 import { GoalsList, OptionsButton } from "./Goals";
-import { PlusIcon, SmallPlusIcon } from "./icons";
+import { EmailIcon, PlusIcon, SmallPlusIcon } from "./icons";
+import { WithTooltip } from "./WithTooltip";
 
 type BoardColumn = {
   emoji: string;
@@ -12,19 +13,11 @@ type BoardColumn = {
 };
 
 const kanbanColumns: BoardColumn[] = [
-  { emoji: "🎯", name: "To Do", goals: [{ title: "qwd" }] },
-  { emoji: "💫", name: "In Progress", hoverAdd: true },
-  { emoji: "👀", name: "Testing" },
-  { emoji: "✌️", name: "Done" },
-  { emoji: "🗄️", name: "Backlog", rounded: true },
-];
-
-const inboxColumns: BoardColumn[] = [
-  { emoji: "📝", name: "Notes", hoverAdd: true },
-  { emoji: "📍", name: "Documents" },
-  { emoji: "📃", name: "Drafts" },
-  { emoji: "💡", name: "Ideas" },
-  { emoji: "📕", name: "Read Later", rounded: true },
+  { emoji: "\u{1F3AF}", name: "Нужно сделать", goals: [{ title: "тестовая задача" }] },
+  { emoji: "\u{1F4AB}", name: "В процессе", hoverAdd: true },
+  { emoji: "\u{1F440}", name: "Тестирование" },
+  { emoji: "\u270C\uFE0F", name: "Готово" },
+  { emoji: "\u{1F5C4}\uFE0F", name: "Отложено", rounded: true },
 ];
 
 export function KanbanBoardPage() {
@@ -32,7 +25,51 @@ export function KanbanBoardPage() {
 }
 
 export function InboxBoardPage() {
-  return <BoardPage title="Inbox" columns={inboxColumns} background="https://static.timestripe.com/backgrounds/abstract-04.jpg" />;
+  return (
+    <AppShell
+      tail={
+        <>
+          <FloatingButtons />
+          <Portals />
+        </>
+      }
+    >
+      <div className="InboxPage">
+        <div className="BackgroundColumn" style={{ backgroundImage: 'url("https://static.timestripe.com/backgrounds/flower-04.jpg")' }} />
+        <div className="InboxPage-content">
+          <div className="ColumnView-column AssignedGoalsColumn _unassigned _rounded">
+            <div className="AssignedGoalsColumn-header">
+              <h2 className="AssignedGoalsColumn-header-name">Входящие</h2>
+              <div className="AssignedGoalsColumn-header-actions">
+                <WithTooltip className="GoalsOptionsButtons-email">
+                  <button className="IconButton _variant_default" role="button" type="button" aria-label="Почта">
+                    <EmailIcon />
+                  </button>
+                </WithTooltip>
+                <WithTooltip className="GoalsOptionsButtons-add_goal">
+                  <button className="IconButton _variant_default" role="button" style={{ width: 24, height: 24 }} type="button">
+                    <SmallPlusIcon />
+                  </button>
+                </WithTooltip>
+                <WithTooltip
+                  className="Menu-target AssignedGoalsColumn-options"
+                  data-is-menu-reference="true"
+                  data-has-focus-inside="false"
+                  aria-expanded="false"
+                  aria-haspopup="menu"
+                >
+                  <OptionsButton className="OptionsButton AssignedGoalsColumn-options-button" />
+                </WithTooltip>
+              </div>
+            </div>
+            <div className="AssignedGoalsColumn-goals">
+              <GoalsList id="inbox" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </AppShell>
+  );
 }
 
 function BoardPage({ title, columns, background }: { title: string; columns: BoardColumn[]; background: string }) {
