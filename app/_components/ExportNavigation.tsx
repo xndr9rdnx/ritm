@@ -52,8 +52,6 @@ const horizonLinks: SubNavItem[] = [
 ];
 
 const boardLinks: SubNavItem[] = [
-  { label: "Inbox", href: "/boards/inbox" },
-  { label: "Project", href: "/boards/project" },
   { label: "Kanban", href: "/boards/kanban", exact: true },
 ];
 
@@ -282,14 +280,6 @@ function SubMenu({ pathname }: { pathname: string }) {
           <Link className="SubMenu-link" href="/my-climbs">
             <div className="SubMenu-link-label">Climbs</div>
           </Link>
-        </div>
-        <div className="SubMenu-become_pro_container">
-          <div className="BecomeProButton">
-            <Link className="Button _variant_black _size_small _shape_box" href="/pricing">
-              <span className="Button-content">GET 50% OFF</span>
-            </Link>
-            <div className="BecomeProButton-subtitle">LIMITED OFFER</div>
-          </div>
         </div>
       </aside>
       <div className="Resizer-control">

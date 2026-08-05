@@ -6,7 +6,6 @@ export function WobloPage({ pageId }: { pageId: WobloPageId }) {
 
   return (
     <>
-      <link rel="stylesheet" href={`/woblo/${pageId}/styles.css`} />
       <main className="ritm-export-page">
         <div id="root">
           <div id="app-wrapper" className="App" data-route="/horizons/" style={{ height: "842px" }}>
