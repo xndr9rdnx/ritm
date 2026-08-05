@@ -8,10 +8,9 @@ type IconProps = {
 
 export function PlusIcon({ className = "Icon", size = 24, style }: IconProps) {
   return (
-    <svg className={className} viewBox="0 0 16 16" width="20px" height="20px" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="1" y="1" width="14" height="14" rx="7.5" stroke="currentColor" />
-      <path d="M8 4L8 12" stroke="currentColor" />
-      <path d="M12 8H4" stroke="currentColor" />
+    <svg className={className} viewBox="0 0 24 24" width={size} height={size} fill="none" style={style}>
+      <path d="M4 12H19.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M11.75 4.25L11.75 19.75" stroke="currentColor" strokeWidth="1.8" />
     </svg>
   );
 }

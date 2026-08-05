@@ -198,10 +198,27 @@ function SubMenuLink({ item, pathname }: { item: SubNavItem; pathname: string })
   );
 }
 
+function getVisibleBoardLinks(pathname: string): SubNavItem[] {
+  if (pathname === "/inbox") {
+    return [
+      { label: "Inbox", href: "/inbox", exact: true },
+      { label: "Project", href: "/boards/project", exact: true },
+      { label: "Kanban", href: "/boards/kanban", exact: true },
+    ];
+  }
+
+  return [
+    { label: "Project", href: "/boards/project", exact: true },
+    { label: "Kanban", href: "/boards/kanban", exact: true },
+  ];
+}
+
 function BoardsList({ pathname }: { pathname: string }) {
+  const visibleBoardLinks = getVisibleBoardLinks(pathname);
+
   return (
     <div className="BoardsList" data-droppable-id="DraggableBoards" data-droppable-mode="sortable">
-      {boardLinks.map((board) => {
+      {visibleBoardLinks.map((board) => {
         const active = isActive(pathname, board);
 
         return (
@@ -226,7 +243,7 @@ function BoardsList({ pathname }: { pathname: string }) {
                 aria-expanded="false"
                 aria-haspopup="menu"
               >
-                <Arrow className="Icon RoundMoreIcon BoardsList-item-more_button-icon" size={24} />
+                <MoreIcon className="Icon RoundMoreIcon BoardsList-item-more_button-icon" size={24} />
               </div>
             </div>
           </Link>
@@ -278,7 +295,7 @@ function SubMenu({ pathname }: { pathname: string }) {
         <div className="SubMenu-bottom_separator" />
         <div className="SubMenu-additional_boards">
           <Link className="SubMenu-link" href="/colored">
-            <div className="SubMenu-link-label">Цвета</div>
+            <div className="SubMenu-link-label">Colors</div>
           </Link>
           {/* <Link className="SubMenu-link" href="/my-climbs">
             <div className="SubMenu-link-label">Climbs</div>

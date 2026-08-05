@@ -8,11 +8,19 @@ type FloatingButtonsProps = {
   calendarButton?: boolean;
 };
 
-export function AppShell({ children, tail }: { children: ReactNode; tail?: ReactNode }) {
+export function AppShell({
+  children,
+  tail,
+  route = "/horizons/",
+}: {
+  children: ReactNode;
+  tail?: ReactNode;
+  route?: string;
+}) {
   return (
     <main className="ritm-export-page">
       <div id="root">
-        <div id="app-wrapper" className="App" data-route="/horizons/" style={{ height: "842px" }}>
+        <div id="app-wrapper" className="App" data-route={route} style={{ height: "842px" }}>
           <div className="NavigationContainer">
             <ExportNavigation />
             <div className="NavigationContainer-content">{children}</div>
