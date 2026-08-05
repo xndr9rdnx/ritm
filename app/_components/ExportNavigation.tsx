@@ -51,10 +51,10 @@ const horizonLinks: SubNavItem[] = [
   { label: "Years", href: "/horizons/years", exact: true },
 ];
 
-const boardLinks = [
+const boardLinks: SubNavItem[] = [
   { label: "Inbox", href: "/boards/inbox" },
   { label: "Project", href: "/boards/project" },
-  { label: "Kanban", href: "/boards/kanban" },
+  { label: "Kanban", href: "/boards/kanban", exact: true },
 ];
 
 function isActive(pathname: string, item: SubNavItem | MainNavItem) {
@@ -197,36 +197,40 @@ function SubMenuLink({ item, pathname }: { item: SubNavItem; pathname: string })
   );
 }
 
-function BoardsList() {
+function BoardsList({ pathname }: { pathname: string }) {
   return (
     <div className="BoardsList" data-droppable-id="DraggableBoards" data-droppable-mode="sortable">
-      {boardLinks.map((board) => (
-        <Link
-          className="BoardsList-item"
-          data-draggable-id={board.label}
-          aria-disabled="false"
-          href={board.href}
-          role="button"
-          aria-roledescription="draggable"
-          aria-pressed="false"
-          aria-grabbed="false"
-          key={board.href}
-        >
-          <div className="BoardsList-item-label">{board.label}</div>
-          <div className="BoardsList-item-spacer" />
-          <div>
-            <div
-              className="Menu-target BoardsList-item-more_button"
-              data-is-menu-reference="true"
-              data-has-focus-inside="false"
-              aria-expanded="false"
-              aria-haspopup="menu"
-            >
-              <MoreHorizontal className="Icon RoundMoreIcon BoardsList-item-more_button-icon" size={24} />
+      {boardLinks.map((board) => {
+        const active = isActive(pathname, board);
+
+        return (
+          <Link
+            className={`BoardsList-item${active ? " _selected" : ""}`}
+            data-draggable-id={board.label}
+            aria-disabled="false"
+            href={board.href}
+            role="button"
+            aria-roledescription="draggable"
+            aria-pressed="false"
+            aria-grabbed="false"
+            key={board.href}
+          >
+            <div className="BoardsList-item-label">{board.label}</div>
+            <div className="BoardsList-item-spacer" />
+            <div>
+              <div
+                className="Menu-target BoardsList-item-more_button"
+                data-is-menu-reference="true"
+                data-has-focus-inside="false"
+                aria-expanded="false"
+                aria-haspopup="menu"
+              >
+                <MoreHorizontal className="Icon RoundMoreIcon BoardsList-item-more_button-icon" size={24} />
+              </div>
             </div>
-          </div>
-        </Link>
-      ))}
+          </Link>
+        );
+      })}
 
       <button className="TextButton BoardAddButton" type="button">
         <div className="Spinner" />
@@ -236,7 +240,7 @@ function BoardsList() {
   );
 }
 
-function BoardsSection() {
+function BoardsSection({ pathname }: { pathname: string }) {
   return (
     <div className="CollapsedBlock _open">
       <h3 className="CollapsedBlock-title">
@@ -249,7 +253,7 @@ function BoardsSection() {
             <button className="IconButton AddBoardTitleButton _variant_default" role="button" type="button" aria-label="Add board">
               <Plus className="Icon" size={16} />
             </button>
-            <BoardsList />
+            <BoardsList pathname={pathname} />
             <div data-dnd-overlay="true" style={{ opacity: 1, pointerEvents: "none" }} />
           </div>
         </div>
@@ -268,7 +272,7 @@ function SubMenu({ pathname }: { pathname: string }) {
           ))}
         </div>
 
-        <BoardsSection />
+        <BoardsSection pathname={pathname} />
 
         <div className="SubMenu-bottom_separator" />
         <div className="SubMenu-additional_boards">

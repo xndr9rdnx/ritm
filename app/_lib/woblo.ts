@@ -8,7 +8,8 @@ export type WobloPageId =
   | "months"
   | "years"
   | "horizons"
-  | "inbox";
+  | "inbox"
+  | "kanban";
 
 export type ExportPageParts = {
   contentHtml: string;
@@ -24,6 +25,9 @@ const routeRewrites: Array<[RegExp, string]> = [
   [/href="\/horizons\/today\/?"/g, 'href="/horizons"'],
   [/href="\/horizons\/?"/g, 'href="/horizons"'],
   [/href="\/inbox\/?"/g, 'href="/inbox"'],
+  [/href="\/boards\/CCpRdW4E\/?"/g, 'href="/boards/kanban"'],
+  [/href="\/boards\/aeptRgch\/?"/g, 'href="/boards/kanban"'],
+  [/href="\/boards\/BzFwyRk3\/?"/g, 'href="/boards/kanban"'],
 ];
 
 function tagEnd(source: string, index: number) {
