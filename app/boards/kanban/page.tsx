@@ -1,5 +1,5 @@
-import { WobloPage } from "../../_components/WobloPage";
+import { KanbanBoardPage } from "../../_components/BoardPage";
 
 export default function KanbanPage() {
-  return <WobloPage pageId="kanban" />;
+  return <KanbanBoardPage />;
 }

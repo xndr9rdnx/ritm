@@ -1,6 +1,5 @@
 /* Source: https://timestripe.com/static/dist/prod/static/timestripe-9KLbKQmz.css */
 @charset "UTF-8";
-@import "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap";
 @media (hover: hover) {
 
     .RoundMoreIcon:hover rect,
@@ -6831,6 +6830,7 @@ strong {
 
 
 /* Source: https://timestripe.com/static/dist/prod/static/useUserStartupNotifications-CnLPtg6B.css */
+@charset "UTF-8";
 
 .PromptModal .StandartModal-footer {
     text-align: right
@@ -16358,6 +16358,7 @@ body.grabbing * {
 
 
 /* Source: https://timestripe.com/static/dist/prod/static/index-Bz4DOylZ.css */
+@charset "UTF-8";
 
 .StackEffectWrap {
     position: relative;
@@ -21937,6 +21938,8 @@ body.theme_dark .ColoredGoalsStyleInput-checkbox_label img {
 
 
 /* Source: https://timestripe.com/static/dist/prod/static/Editor-B3iAxsaH.css */
+@charset "UTF-8";
+/* @import"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap"; */
 
 .Editor .ql-bubble .ql-editor pre.ql-syntax {
     font-family: IBM Plex Mono, monospace;

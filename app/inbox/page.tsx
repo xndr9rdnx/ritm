@@ -1,5 +1,5 @@
-import { WobloPage } from "../_components/WobloPage";
+import { InboxBoardPage } from "../_components/BoardPage";
 
 export default function InboxPage() {
-  return <WobloPage pageId="inbox" />;
+  return <InboxBoardPage />;
 }

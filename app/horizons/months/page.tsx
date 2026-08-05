@@ -1,5 +1,6 @@
-import { WobloPage } from "../../_components/WobloPage";
+import { HorizonAxisPage } from "../../_components/HorizonAxisPage";
+import { monthColumns } from "../../_data/horizonPages";
 
 export default function MonthsPage() {
-  return <WobloPage pageId="months" />;
+  return <HorizonAxisPage columns={monthColumns} panelLabel="Year" />;
 }

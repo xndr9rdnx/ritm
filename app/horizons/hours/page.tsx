@@ -1,5 +1,5 @@
-import { WobloPage } from "../../_components/WobloPage";
+import { HoursPage } from "../../_components/HoursPage";
 
-export default function HoursPage() {
-  return <WobloPage pageId="hours" />;
+export default function HoursRoute() {
+  return <HoursPage />;
 }

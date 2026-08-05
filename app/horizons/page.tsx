@@ -1,5 +1,6 @@
-import { WobloPage } from "../_components/WobloPage";
+import { HorizonAxisPage } from "../_components/HorizonAxisPage";
+import { horizonColumns } from "../_data/horizonPages";
 
 export default function HorizonsPage() {
-  return <WobloPage pageId="horizons" />;
+  return <HorizonAxisPage columns={horizonColumns} panelLabel="Horizons" />;
 }
