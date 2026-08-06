@@ -24,14 +24,22 @@ This creates the first database structure:
 - `lessons`
 - `attendance`
 
-## 3. Find the app keys
+## 3. Environment variables
 
-In Supabase, open the project connect/settings area and copy:
+The Vercel Supabase integration can create these variables automatically:
 
-- Project URL
-- Publishable key
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-For old Supabase projects this key can also be called `anon public`.
+The app uses only these two public variables in the browser.
+
+Do not expose or paste secret variables into the app code:
+
+- `SUPABASE_SECRET_KEY`
+- `POSTGRES_PASSWORD`
+- `POSTGRES_URL`
+- `POSTGRES_PRISMA_URL`
+- `POSTGRES_URL_NON_POOLING`
 
 ## 4. Add variables locally
 
